@@ -10,7 +10,7 @@ const ITEMS: { href: string; label: string; icon: IconName; ready: boolean }[] =
   { href: '/discover', label: 'Discover', icon: 'search', ready: false },
   { href: '/create', label: 'Create', icon: 'plus', ready: false },
   { href: '/messages', label: 'Messages', icon: 'chat', ready: false },
-  { href: '/profile', label: 'Profile', icon: 'user', ready: false },
+  { href: '/profile', label: 'Profile', icon: 'user', ready: true },
 ];
 
 const item =

@@ -3,18 +3,11 @@ import { AppNav } from '@/components/AppNav';
 import { Logo } from '@/components/Logo';
 import { Button } from '@/components/ui/Button';
 import { signOut } from '@/app/auth/actions';
-import { createClient } from '@/lib/supabase/server';
+import { requireProfile } from '@/lib/session';
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) redirect('/login');
-
-  const { data: profile } = await supabase.from('profiles').select('status').eq('id', user.id).single();
-  if (!profile || profile.status !== 'active') redirect('/auth/suspended');
-  // Onboarding redirect is added in the profiles step, once the onboarding screens exist.
+  const { profile } = await requireProfile();
+  if (!profile.onboarding_completed_at) redirect('/onboarding');
 
   return (
     <>

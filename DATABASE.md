@@ -39,6 +39,8 @@ profiles ─< notifications        reports (polymorphic target + snapshot)      
 - Search uses Postgres full-text (`search` columns) plus trigram indexes on names. No separate search service.
 - Shares, post-level skill filters and group chats are schema-ready but not built yet.
 
+- `save_profile_details` (0004) saves profile text, skills, assets and needs in one transaction. Custom skills and assets are shared by every user, so suggestions will need ordering by popularity or moderation once many people add their own.
+
 ## Not yet run
-These migrations were written without a live Postgres to run them on. Run them in a fresh Supabase project first and
+These migrations were written without a live Postgres to run them on. Run 0001 to 0004 in order in a fresh Supabase project first and
 fix anything the SQL Editor reports before adding data.

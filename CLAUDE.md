@@ -16,6 +16,8 @@ Out of scope for now: AI matching, equity, investor marketplace, CRM, payments, 
 - Auth: Supabase Auth, email + password. Phone is an optional private field in `profile_private`.
 - Authorization is enforced by Postgres RLS (`supabase/migrations/0002_rls.sql`), not just app code. Every new
   table needs RLS enabled plus explicit policies. Clients never get column grants on `role` or `status`.
+- Supabase no longer auto-grants Data API access on new public tables. Every new table needs explicit `grant`s to
+  `authenticated` (and `service_role`) in the same migration as its RLS policies; a missing grant shows up as error 42501.
 - New SQL functions are NOT callable by clients by default (migration 0002 revokes execute). Grant explicitly.
 - Privileged work (suspend user, create/confirm media rows, read reported messages) runs server-side with the
   service-role key. That key is server-only: never import it in client code or prefix it with NEXT_PUBLIC_.
@@ -29,6 +31,7 @@ Out of scope for now: AI matching, equity, investor marketplace, CRM, payments, 
 ## Conventions
 - TypeScript strict. Server components by default; `'use client'` only where needed. Server actions for forms.
 - Validate every input with zod (`src/lib/validation`). Never trust client-supplied ids for ownership.
+- A failed data load must never be treated as a suspension: `requireProfile` throws on query errors and only redirects to /auth/suspended when `status = 'suspended'`.
 - Redirect targets go through `safeNext`. Colours come from CSS variables / Tailwind tokens, never hex in components.
 - Accessibility: labelled inputs, 44px targets, visible focus, text labels alongside colour.
 
@@ -37,6 +40,6 @@ Out of scope for now: AI matching, equity, investor marketplace, CRM, payments, 
 Test permissions with two accounts: user B must not read or change user A's data.
 
 ## Build order
-1 Foundation + auth (done) · 2 Profiles + onboarding · 3 Feed + image/video upload · 4 Comments, reactions,
+1 Foundation + auth (done) · 2 Profiles + onboarding (done; photos wait for step 3) · 3 Feed + image/video upload · 4 Comments, reactions,
 discover/search, connections · 5 Messaging (with media) + notifications · 6 Reports, admin, analytics ·
 7 Tests, security audit, performance, deployment.
