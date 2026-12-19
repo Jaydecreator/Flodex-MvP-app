@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Flodex design tokens (ported from the design preview). Dark values swap automatically. */
+:root {
+  --bg: #f4f7f6;
+  --surface: #ffffff;
+  --ink: #10222b;
+  --muted: #546b73;
+  --line: #dce5e3;
+  --brand: #0f4c5c;
+  --on-brand: #ffffff;
+  --tint: #e3f0ed;
+  --spark: #f2b134;
+  --on-spark: #2a1d00;
+  --spark-tint: #fcefd1;
+  --danger: #b3362f;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c1a20;
+    --surface: #122830;
+    --ink: #eaf2f0;
+    --muted: #9db4b9;
+    --line: #23414a;
+    --brand: #5cc2b0;
+    --on-brand: #06242a;
+    --tint: #173842;
+    --spark-tint: #3a2e10;
+    --danger: #f08a82;
+    color-scheme: dark;
+  }
+}
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+:focus-visible {
+  outline: 3px solid var(--spark);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
